@@ -1,0 +1,885 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subankar AI — Goal Center</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-success': '#15803D',
+        'light-warning': '#B45309',
+        'light-info': '#1D4ED8',
+        'light-primary': '#0037B0',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#1D4ED8',
+        'light-on-primary-container': '#CAD3FF',
+        'light-secondary': '#4D5B94',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#B0BEFE',
+        'light-on-secondary-container': '#3D4C83',
+        'light-tertiary': '#7F2500',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#A73400',
+        'light-on-tertiary-container': '#FFC9B7',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FAF8FF',
+        'light-on-background': '#1A1B23',
+        'light-surface': '#FAF8FF',
+        'light-surface-dim': '#D9D9E5',
+        'light-surface-bright': '#FAF8FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F3F2FE',
+        'light-surface-container': '#EDEDF9',
+        'light-surface-container-high': '#E8E7F3',
+        'light-surface-container-highest': '#E2E1ED',
+        'light-on-surface': '#1A1B23',
+        'light-surface-variant': '#E0E1F4',
+        'light-on-surface-variant': '#434655',
+        'light-outline': '#707282',
+        'light-outline-variant': '#C4C5D7',
+        'light-inverse-surface': '#2E3039',
+        'light-inverse-on-surface': '#F0F0FB',
+        'light-inverse-primary': '#B7C4FF',
+        'dark-success': '#2E8E52',
+        'dark-warning': '#BD6725',
+        'dark-info': '#5278E1',
+        'dark-primary': '#B7C4FF',
+        'dark-on-primary': '#002682',
+        'dark-primary-container': '#1D4ED8',
+        'dark-on-primary-container': '#CAD3FF',
+        'dark-secondary': '#B7C4FF',
+        'dark-on-secondary': '#1D2C63',
+        'dark-secondary-container': '#35437B',
+        'dark-on-secondary-container': '#A4B2F1',
+        'dark-tertiary': '#FFB59C',
+        'dark-on-tertiary': '#5C1900',
+        'dark-tertiary-container': '#A73400',
+        'dark-on-tertiary-container': '#FFC9B7',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#11131B',
+        'dark-on-background': '#E2E1ED',
+        'dark-surface': '#11131B',
+        'dark-surface-dim': '#11131B',
+        'dark-surface-bright': '#373942',
+        'dark-surface-container-lowest': '#0C0E16',
+        'dark-surface-container-low': '#1A1B23',
+        'dark-surface-container': '#1E1F27',
+        'dark-surface-container-high': '#282932',
+        'dark-surface-container-highest': '#33343D',
+        'dark-on-surface': '#E2E1ED',
+        'dark-surface-variant': '#434655',
+        'dark-on-surface-variant': '#C4C5D7',
+        'dark-outline': '#8E90A0',
+        'dark-outline-variant': '#434655',
+        'dark-inverse-surface': '#E2E1ED',
+        'dark-inverse-on-surface': '#2E3039',
+        'dark-inverse-primary': '#2151DA',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Inter Tight"', 'sans-serif'],
+        'headline': ['"Inter Tight"', 'sans-serif'],
+        'title': ['"Inter Tight"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-lg-mobile': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '160ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <!-- App Shell: Mobile-first single-column spine (matches AgentChat, ProjectDashboard, MemoryPreferences) -->
+  <div class="min-h-[884px] w-full lg:max-w-7xl lg:mx-auto flex flex-col lg:grid lg:grid-cols-[260px_1fr] bg-light-surface dark:bg-dark-surface lg:border-x border-light-outline-variant dark:border-dark-outline-variant relative" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <div class="min-w-0 flex-1 flex flex-col min-h-[884px] lg:order-2" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top App Bar -->
+    <header class="sticky top-0 z-20 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-3 flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <!-- COMPONENT: button-icon -->
+        <button id="drawer-open-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation drawer" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary shrink-0">
+          <span class="material-symbols-outlined text-[22px]">menu</span>
+        </button>
+
+        <div class="flex flex-col min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface tracking-tight" data-design-text-token="title-md">Subankar AI</span>
+            <span class="font-mono text-mono-sm px-1.5 py-0.5 rounded bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary border border-light-outline-variant dark:border-dark-outline-variant" data-design-text-token="mono-sm">AGENT</span>
+          </div>
+          <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="body-sm">Goal Center</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-0.5 shrink-0">
+        <button type="button" onclick="openCommandBar()" aria-label="Open Universal Search and Command Bar" title="Command Bar (⌘K)" class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]">search</span>
+        </button>
+        <button type="button" onclick="openNotifications()" aria-label="Open Notifications Center" title="Notifications" class="relative inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]">notifications</span>
+          <span id="os-notif-dot" class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-light-warning dark:bg-dark-warning"></span>
+        </button>
+        <a href="../mission-control/MissionControl.html" aria-label="Open Mission Control" title="Mission Control" class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary text-light-primary dark:text-dark-primary hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[20px]">radar</span>
+        </a>
+        <button id="theme-toggle-btn" type="button" aria-label="Toggle dark and light mode" class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary text-light-on-surface dark:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container transition-colors duration-state-change ease-state-change">
+          <span id="theme-icon" class="material-symbols-outlined text-[20px]">dark_mode</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Breadcrumb Navigation & Command Trigger -->
+    <nav aria-label="Breadcrumb" class="os-breadcrumb px-gutter-md py-1.5 bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1 min-w-0 font-mono text-mono-sm">
+        <a href="../mission-control/MissionControl.html" class="text-light-primary dark:text-dark-primary hover:underline shrink-0" data-design-text-token="mono-sm">Subankar OS</a>
+        <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">/</span>
+        <span class="text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="mono-sm">Goal Center</span>
+      </div>
+      <button type="button" onclick="openCommandBar()" class="px-2 py-0.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-primary shrink-0" data-design-text-token="mono-sm">⌘K</button>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-1 w-full max-w-4xl mx-auto px-gutter-md md:px-gutter-lg py-gutter-md md:py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <!-- Goal-First Hero & Input -->
+      <section class="flex flex-col gap-3">
+        <div class="flex flex-col gap-1">
+          <h1 class="font-headline text-headline-lg-mobile text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-lg-mobile">What is your goal?</h1>
+          <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            Focus on the outcome. Subankar AI combines the right tools behind the scenes and asks before any external action.
+          </p>
+        </div>
+
+        <form id="goal-form" class="flex items-center gap-2">
+          <label class="flex-1 min-w-0">
+            <span class="sr-only">Enter your goal</span>
+            <input id="goal-input" type="text" placeholder="e.g., Launch my tech YouTube channel..." class="w-full px-3 py-2.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant dark:placeholder:text-dark-on-surface-variant focus:border-light-primary focus:ring-1 focus:ring-light-primary focus:outline-none">
+          </label>
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center px-gutter-md py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-light-primary-container transition-colors duration-state-change shrink-0">
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Plan</span>
+          </button>
+        </form>
+
+        <!-- Quick Goal Presets (8 goals) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2" role="region" aria-label="Goal presets">
+          <button type="button" onclick="selectGoalPreset(&#39;youtube&#39;)" class="goal-preset-btn p-2.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-primary dark:border-dark-primary text-left flex items-center gap-2 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-light-tertiary dark:text-dark-tertiary shrink-0">smart_display</span>
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Start a YouTube Channel</span>
+          </button>
+
+          <button type="button" onclick="selectGoalPreset(&#39;business&#39;)" class="goal-preset-btn p-2.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container text-left flex items-center gap-2 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-light-success dark:text-dark-success shrink-0">trending_up</span>
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Grow My Business</span>
+          </button>
+
+          <button type="button" onclick="selectGoalPreset(&#39;study&#39;)" class="goal-preset-btn p-2.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container text-left flex items-center gap-2 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary shrink-0">school</span>
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Study for an Exam</span>
+          </button>
+
+          <button type="button" onclick="selectGoalPreset(&#39;data&#39;)" class="goal-preset-btn p-2.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container text-left flex items-center gap-2 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-light-success dark:text-dark-success shrink-0">table_chart</span>
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Analyze My Data</span>
+          </button>
+
+          <button type="button" onclick="selectGoalPreset(&#39;website&#39;)" class="goal-preset-btn p-2.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container text-left flex items-center gap-2 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary shrink-0">web</span>
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Build a Website</span>
+          </button>
+
+          <button type="button" onclick="selectGoalPreset(&#39;marketing&#39;)" class="goal-preset-btn p-2.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container text-left flex items-center gap-2 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-light-tertiary dark:text-dark-tertiary shrink-0">campaign</span>
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Create Marketing Content</span>
+          </button>
+
+          <button type="button" onclick="selectGoalPreset(&#39;research&#39;)" class="goal-preset-btn p-2.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container text-left flex items-center gap-2 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary shrink-0">manage_search</span>
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Research a Topic</span>
+          </button>
+
+          <button type="button" onclick="selectGoalPreset(&#39;automate&#39;)" class="goal-preset-btn p-2.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container text-left flex items-center gap-2 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px] text-light-warning dark:text-dark-warning shrink-0">bolt</span>
+            <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Automate My Work</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- AI-Generated Action Plan Card -->
+      <section aria-label="AI-generated action plan">
+        <!-- COMPONENT: card-action -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="p-gutter-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-3">
+          <header class="flex items-start justify-between gap-2 pb-2 border-b border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="flex flex-col gap-0.5">
+              <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary" data-design-text-token="mono-sm">AI ACTION PLAN</span>
+              <h2 id="plan-title" class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Start a YouTube Channel</h2>
+            </div>
+            <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary shrink-0">auto_awesome</span>
+          </header>
+
+          <p id="plan-auto-note" class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">
+            Auto-orchestrating: Niche Research + Script Writing + Thumbnail Brief + SEO Metadata.
+          </p>
+
+          <ol id="plan-steps" class="flex flex-col gap-2 text-body-md text-light-on-surface dark:text-dark-on-surface">
+            <li class="flex items-start gap-2">
+              <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary mt-0.5">01</span>
+              <span class="text-body-sm" data-design-text-token="body-sm">Identify 3 low-competition niches &amp; channel positioning.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary mt-0.5">02</span>
+              <span class="text-body-sm" data-design-text-token="body-sm">Generate 10 video ideas, full launch script, and thumbnail concept.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary mt-0.5">03</span>
+              <span class="text-body-sm" data-design-text-token="body-sm">Prepare SEO title, description, and 12 tags for your review.</span>
+            </li>
+          </ol>
+
+          <div class="flex items-center gap-2 px-3 py-2 rounded bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <span class="material-symbols-outlined text-[16px] text-light-warning dark:text-dark-warning shrink-0">shield_lock</span>
+            <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">External actions stay paused until you approve.</span>
+          </div>
+
+          <footer class="flex items-center gap-2 pt-1">
+            <a href="../agent-chat/AgentChat.html" class="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2.5 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg" data-design-text-token="label-lg">
+              <span>Start Goal in Chat</span>
+              <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+      </section>
+
+      <!-- Suggested Next Steps -->
+      <section class="flex flex-col gap-2.5" aria-label="Suggested next steps">
+        <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Suggested Next Steps</h2>
+
+        <div class="flex flex-col gap-2">
+          <a href="../agent-chat/AgentChat.html" class="p-3 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container flex items-center justify-between gap-3 transition-colors duration-state-change">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-light-warning dark:text-dark-warning shrink-0">shield_lock</span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="label-lg">Approve YouTube draft &amp; CRM sync</span>
+                <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="body-sm">Q4 Growth &amp; Channel · Step 3 of 3</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">chevron_right</span>
+          </a>
+
+          <a href="../agent-chat/AgentChat.html" class="p-3 rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container flex items-center justify-between gap-3 transition-colors duration-state-change">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary shrink-0">auto_awesome</span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="label-lg">Draft 14-day launch email sequence</span>
+                <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="body-sm">Product Launch Roadmap · Step 4 of 5</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant dark:text-dark-on-surface-variant shrink-0">chevron_right</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Active & Completed Goals -->
+      <section class="flex flex-col gap-3" aria-label="Goals status">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Your Goals</h2>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="switchGoalTab(&#39;active&#39;, this)" aria-pressed="true" class="goal-tab-btn px-3 py-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md" data-design-text-token="label-md">Active (2)</button>
+            <button type="button" onclick="switchGoalTab(&#39;completed&#39;, this)" aria-pressed="false" class="goal-tab-btn px-3 py-1 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md" data-design-text-token="label-md">Completed (1)</button>
+          </div>
+        </div>
+
+        <!-- Active Goals Panel -->
+        <div id="active-goals-panel" class="flex flex-col gap-2.5">
+          <article class="p-gutter-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Grow My Business &amp; Q4 Channel</h3>
+              <span class="font-mono text-mono-sm px-2 py-0.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-warning dark:text-dark-warning border border-light-outline-variant dark:border-dark-outline-variant shrink-0" data-design-text-token="mono-sm">2/3 DONE</span>
+            </div>
+            <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Excel analysis &amp; YouTube draft complete; awaiting approval for CRM sync.</p>
+          </article>
+
+          <article class="p-gutter-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Build a Website &amp; Launch Plan</h3>
+              <span class="font-mono text-mono-sm px-2 py-0.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-info dark:text-dark-info border border-light-outline-variant dark:border-dark-outline-variant shrink-0" data-design-text-token="mono-sm">3/5 DONE</span>
+            </div>
+            <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Competitor research complete; landing copy &amp; launch checklist in progress.</p>
+          </article>
+        </div>
+
+        <!-- Completed Goals Panel (hidden by default) -->
+        <div id="completed-goals-panel" hidden class="flex flex-col gap-2.5">
+          <article class="p-gutter-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-2">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Analyze My Data: Q3 Retention</h3>
+              <span class="font-mono text-mono-sm px-2 py-0.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-success dark:text-dark-success border border-light-outline-variant dark:border-dark-outline-variant shrink-0" data-design-text-token="mono-sm">DONE</span>
+            </div>
+            <p class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Completed Nov 28 · Exported churn summary &amp; top retention drivers.</p>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    </div>
+
+    <!-- Navigation Drawer (Slide-over on mobile/tablet, persistent 260px rail on desktop) -->
+    <div id="nav-drawer" class="hidden lg:block fixed inset-0 z-40 lg:static lg:z-auto lg:order-1 lg:border-r lg:border-light-outline-variant dark:lg:border-dark-outline-variant" aria-label="Workspace navigation">
+      <div id="drawer-backdrop" class="fixed inset-0 bg-light-inverse-surface/40 dark:bg-dark-surface-container-lowest/70 lg:hidden"></div>
+      <aside class="relative z-10 w-72 lg:w-full max-w-[85vw] h-full lg:min-h-[884px] lg:sticky lg:top-0 lg:max-h-[884px] bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-r lg:border-r-0 border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between overflow-y-auto" data-stitch-vh="lg:min-h-[884px]===lg:min-h-screen|||lg:max-h-[884px]===lg:max-h-screen">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-between pb-2.5 border-b border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="flex flex-col">
+              <span class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Subankar AI</span>
+              <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Personal AI OS · 13 Workspaces</span>
+            </div>
+            <button type="button" onclick="closeDrawer()" aria-label="Close menu" class="lg:hidden inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary dark:focus-visible:ring-dark-primary hover:bg-light-surface-container dark:hover:bg-dark-surface-container">
+              <span class="material-symbols-outlined text-[20px]">close</span>
+            </button>
+          </div>
+
+          <!-- Quick Access Shortcuts -->
+          <div class="flex flex-col gap-1">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">QUICK ACCESS</span>
+            <div class="grid grid-cols-4 gap-1.5">
+              <a href="../mission-control/MissionControl.html" class="p-1.5 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container text-light-on-surface dark:text-dark-on-surface flex flex-col items-center gap-0.5">
+                <span class="material-symbols-outlined text-[18px]">radar</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Hub</span>
+              </a>
+              <a href="../agent-chat/AgentChat.html" class="p-1.5 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container text-light-on-surface dark:text-dark-on-surface flex flex-col items-center gap-0.5">
+                <span class="material-symbols-outlined text-[18px]">chat_bubble</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Chat</span>
+              </a>
+              <a href="../youtube-studio/YouTubeStudio.html" class="p-1.5 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container text-light-on-surface dark:text-dark-on-surface flex flex-col items-center gap-0.5">
+                <span class="material-symbols-outlined text-[18px]">smart_display</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">YT</span>
+              </a>
+              <a href="../automation-center/AutomationCenter.html" class="p-1.5 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low hover:bg-light-surface-container text-light-on-surface dark:text-dark-on-surface flex flex-col items-center gap-0.5">
+                <span class="material-symbols-outlined text-[18px]">bolt</span>
+                <span class="font-label text-label-sm" data-design-text-token="label-sm">Auto</span>
+              </a>
+            </div>
+          </div>
+
+          <nav class="flex flex-col gap-0.5" aria-label="Main sections">
+            <a href="../mission-control/MissionControl.html" class="flex items-center justify-between px-3 py-1 rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface text-left">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px]">radar</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Mission Control</span>
+              </span>
+              <span class="material-symbols-outlined text-[14px] text-light-primary dark:text-dark-primary">star</span>
+            </a>
+            <a href="../agent-chat/AgentChat.html" class="flex items-center justify-between px-3 py-1 rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface text-left">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px]">chat_bubble</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Agent Chat</span>
+              </span>
+              
+            </a>
+            <button type="button" onclick="closeDrawer()" aria-current="page" class="flex items-center justify-between px-3 py-1 rounded bg-light-surface-container dark:bg-dark-surface-container text-light-primary dark:text-dark-primary text-left">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px]">flag</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Goal Center</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">2</span>
+            </button>
+            <a href="../project-dashboard/ProjectDashboard.html" class="flex items-center justify-between px-3 py-1 rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface text-left">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px]">dashboard</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Project Dashboard</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">3</span>
+            </a>
+            <a href="../youtube-studio/YouTubeStudio.html" class="flex items-center justify-between px-3 py-1 rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface text-left">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px]">smart_display</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">YouTube Studio</span>
+              </span>
+              <span class="material-symbols-outlined text-[14px] text-light-primary dark:text-dark-primary">star</span>
+            </a>
+            <a href="../business-workspace/BusinessWorkspace.html" class="flex items-center justify-between px-3 py-1 rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface text-left">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px]">business_center</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Business Workspace</span>
+              </span>
+              
+            </a>
+            <a href="../tools-hub/ToolsHub.html" class="flex items-center justify-between px-3 py-1 rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface text-left">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px]">hub</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Universal AI Tools Hub</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">17</span>
+            </a>
+            <a href="../creative-studio/CreativeStudio.html" class="flex items-center justify-between px-3 py-1 rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface text-left">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px]">palette</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">AI Creative Studio</span>
+              </span>
+              
+            </a>
+            <a href="../video-studio/VideoStudio.html" class="flex items-center justify-between px-3 py-1 rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface text-left">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px]">movie_edit</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">AI Video Studio</span>
+              </span>
+              
+            </a>
+            <a href="../automation-center/AutomationCenter.html" class="flex items-center justify-between px-3 py-1 rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface text-left">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px]">bolt</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">AI Automation Center</span>
+              </span>
+              <span class="material-symbols-outlined text-[14px] text-light-primary dark:text-dark-primary">star</span>
+            </a>
+            <a href="../research-center/ResearchCenter.html" class="flex items-center justify-between px-3 py-1 rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface text-left">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px]">menu_book</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Knowledge &amp; Research</span>
+              </span>
+              
+            </a>
+            <a href="../memory-preferences/MemoryPreferences.html" class="flex items-center justify-between px-3 py-1 rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface text-left">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px]">psychology</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Memory &amp; Preferences</span>
+              </span>
+              
+            </a>
+          </nav>
+        </div>
+
+        <div class="pt-2.5 border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-1">
+          <a href="../settings-privacy/SettingsPrivacy.html" class="flex items-center gap-2.5 px-3 py-1.5 rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface text-left">
+            <span class="material-symbols-outlined text-[18px]">settings</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Settings &amp; Privacy</span>
+          </a>
+        </div>
+      </aside>
+    </div>
+
+  </div>
+
+  <script>
+    const htmlEl = document.documentElement;
+    const themeToggleBtn = document.getElementById('theme-toggle-btn');
+    const themeIcon = document.getElementById('theme-icon');
+    const drawer = document.getElementById('nav-drawer');
+    const drawerOpenBtn = document.getElementById('drawer-open-btn');
+    const drawerBackdrop = document.getElementById('drawer-backdrop');
+
+    themeToggleBtn.addEventListener('click', () => {
+      const isDark = htmlEl.classList.toggle('dark');
+      themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+    });
+
+    function openDrawer() { drawer.classList.remove('hidden'); drawer.classList.add('flex'); drawerOpenBtn.setAttribute('aria-expanded', 'true'); }
+    function closeDrawer() { drawer.classList.add('hidden'); drawer.classList.remove('flex'); drawerOpenBtn.setAttribute('aria-expanded', 'false'); }
+    drawerOpenBtn.addEventListener('click', openDrawer);
+    drawerBackdrop.addEventListener('click', closeDrawer);
+
+    const goalPlans = {
+      youtube: {
+        title: 'Start a YouTube Channel',
+        auto: 'Auto-orchestrating: Niche Research + Script Writing + Thumbnail Brief + SEO Metadata.',
+        steps: [
+          'Identify 3 low-competition niches & channel positioning.',
+          'Generate 10 video ideas, full launch script, and thumbnail concept.',
+          'Prepare SEO title, description, and 12 tags for your review.'
+        ]
+      },
+      business: {
+        title: 'Grow My Business',
+        auto: 'Auto-orchestrating: Market Research + Excel Sales Analysis + CRM Lead Segmentation.',
+        steps: [
+          'Analyze revenue & customer retention from your spreadsheets.',
+          'Segment high-intent leads and draft personalized outreach.',
+          'Prepare CRM sync for your explicit approval.'
+        ]
+      },
+      study: {
+        title: 'Study for an Exam',
+        auto: 'Auto-orchestrating: PDF Summarization + Concept Simplification + Practice Quizzes.',
+        steps: [
+          'Break your syllabus or PDFs into a daily study schedule.',
+          'Explain complex topics simply with concise key takeaways.',
+          'Generate adaptive practice quizzes to test weak areas.'
+        ]
+      },
+      data: {
+        title: 'Analyze My Data',
+        auto: 'Auto-orchestrating: Spreadsheet Parsing + Anomaly Detection + Executive Report.',
+        steps: [
+          'Read .xlsx or .csv files and clean missing entries.',
+          'Surface top growth drivers, outliers, and cohort trends.',
+          'Generate a ready-to-share summary report.'
+        ]
+      },
+      website: {
+        title: 'Build a Website',
+        auto: 'Auto-orchestrating: Information Architecture + Copywriting + Responsive Code.',
+        steps: [
+          'Structure pages and conversion copy around your audience.',
+          'Generate clean responsive HTML/CSS components.',
+          'Review preview before deploying to any hosting service.'
+        ]
+      },
+      marketing: {
+        title: 'Create Marketing Content',
+        auto: 'Auto-orchestrating: Audience Research + Multi-Channel Copy + Campaign Calendar.',
+        steps: [
+          'Extract positioning angles from your product brief.',
+          'Draft social posts, email sequences, and ad hooks.',
+          'Schedule drafts only after your final approval.'
+        ]
+      },
+      research: {
+        title: 'Research a Topic',
+        auto: 'Auto-orchestrating: Source Synthesis + Translation + Structured Brief.',
+        steps: [
+          'Gather key findings across documents and reports.',
+          'Cross-check facts and highlight open questions.',
+          'Deliver a concise, cited brief.'
+        ]
+      },
+      automate: {
+        title: 'Automate My Work',
+        auto: 'Auto-orchestrating: Workflow Mapping + Tool Chaining + Permission Guardrails.',
+        steps: [
+          'Map repetitive manual steps into an automated pipeline.',
+          'Chain data, content, and reporting tools together.',
+          'Gate every external action behind your approval.'
+        ]
+      }
+    };
+
+    function renderPlan(title, autoText, steps) {
+      document.getElementById('plan-title').textContent = title;
+      document.getElementById('plan-auto-note').textContent = autoText;
+      const ol = document.getElementById('plan-steps');
+      ol.innerHTML = steps.map((s, idx) => `
+        <li class="flex items-start gap-2">
+          <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary mt-0.5">0${idx + 1}</span>
+          <span class="text-body-sm">${s.replace(/</g, '&lt;')}</span>
+        </li>
+      `).join('');
+    }
+
+    function selectGoalPreset(key) {
+      const plan = goalPlans[key];
+      if (!plan) return;
+      renderPlan(plan.title, plan.auto, plan.steps);
+      document.querySelectorAll('.goal-preset-btn').forEach((btn) => {
+        const active = btn.getAttribute('onclick').includes(`'${key}'`);
+        btn.className = active
+          ? 'goal-preset-btn p-2.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-primary dark:border-dark-primary text-left flex items-center gap-2 transition-colors duration-state-change'
+          : 'goal-preset-btn p-2.5 rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container text-left flex items-center gap-2 transition-colors duration-state-change';
+      });
+    }
+
+    document.getElementById('goal-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('goal-input');
+      const val = input.value.trim();
+      if (!val) return;
+      renderPlan(
+        val,
+        'Auto-orchestrating: Goal Breakdown + Research + Execution + Permission Guardrails.',
+        [
+          `Break "${val}" into concrete milestones.`,
+          'Select and combine the required local analysis & content tools.',
+          'Pause for your approval before any external service action.'
+        ]
+      );
+      input.value = '';
+    });
+
+    function switchGoalTab(tab, btnEl) {
+      document.querySelectorAll('.goal-tab-btn').forEach((btn) => {
+        btn.setAttribute('aria-pressed', 'false');
+        btn.className = 'goal-tab-btn px-3 py-1 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md';
+      });
+      btnEl.setAttribute('aria-pressed', 'true');
+      btnEl.className = 'goal-tab-btn px-3 py-1 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md';
+
+      document.getElementById('active-goals-panel').hidden = tab !== 'active';
+      document.getElementById('completed-goals-panel').hidden = tab !== 'completed';
+    }
+  </script>
+
+<!-- Global Command Bar, Universal Search & Notifications Center -->
+  <div id="os-shell-overlays">
+    <div id="os-command-modal" hidden class="fixed inset-0 z-50 flex items-start justify-center p-gutter-md pt-16">
+      <div onclick="closeCommandBar()" class="fixed inset-0 bg-light-inverse-surface/50 dark:bg-dark-surface-container-lowest/75"></div>
+      <div class="relative z-10 w-full max-w-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-3">
+        <div class="flex items-center gap-2 pb-2 border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="material-symbols-outlined text-[20px] text-light-primary dark:text-dark-primary">search</span>
+          <input id="os-cmd-input" type="text" oninput="filterCommandItems(this.value)" placeholder="Search workspaces, actions, or history..." class="flex-1 bg-transparent text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-on-surface-variant focus-visible:ring-2 focus-visible:ring-light-primary focus:outline-none">
+          <button type="button" onclick="closeCommandBar()" class="px-2 py-0.5 rounded bg-light-surface-container dark:bg-dark-surface-container font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">ESC</button>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">FAVORITES &amp; QUICK ACTIONS</span>
+          <div class="flex flex-wrap gap-1.5">
+            <a href="../mission-control/MissionControl.html" class="px-2.5 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">★ Mission Control</a>
+            <a href="../goal-center/GoalCenter.html" class="px-2.5 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">+ New Goal</a>
+            <a href="../automation-center/AutomationCenter.html" class="px-2.5 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Build Workflow</a>
+            <a href="../research-center/ResearchCenter.html" class="px-2.5 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Deep Research</a>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">ALL WORKSPACES</span>
+          <div id="os-cmd-list" class="max-h-48 overflow-y-auto flex flex-col gap-0.5">
+            <a href="../mission-control/MissionControl.html" data-search="mission control" class="os-cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary">radar</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Mission Control</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">OPEN</span>
+            </a>
+            <a href="../agent-chat/AgentChat.html" data-search="agent chat" class="os-cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary">chat_bubble</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Agent Chat</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">OPEN</span>
+            </a>
+            <a href="../goal-center/GoalCenter.html" data-search="goal center" class="os-cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary">flag</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Goal Center</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">OPEN</span>
+            </a>
+            <a href="../project-dashboard/ProjectDashboard.html" data-search="project dashboard" class="os-cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary">dashboard</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Project Dashboard</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">OPEN</span>
+            </a>
+            <a href="../youtube-studio/YouTubeStudio.html" data-search="youtube studio" class="os-cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary">smart_display</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">YouTube Studio</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">OPEN</span>
+            </a>
+            <a href="../business-workspace/BusinessWorkspace.html" data-search="business workspace" class="os-cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary">business_center</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Business Workspace</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">OPEN</span>
+            </a>
+            <a href="../tools-hub/ToolsHub.html" data-search="universal ai tools hub" class="os-cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary">hub</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Universal AI Tools Hub</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">OPEN</span>
+            </a>
+            <a href="../creative-studio/CreativeStudio.html" data-search="ai creative studio" class="os-cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary">palette</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">AI Creative Studio</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">OPEN</span>
+            </a>
+            <a href="../video-studio/VideoStudio.html" data-search="ai video studio" class="os-cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary">movie_edit</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">AI Video Studio</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">OPEN</span>
+            </a>
+            <a href="../automation-center/AutomationCenter.html" data-search="ai automation center" class="os-cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary">bolt</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">AI Automation Center</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">OPEN</span>
+            </a>
+            <a href="../research-center/ResearchCenter.html" data-search="knowledge &amp; research" class="os-cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary">menu_book</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Knowledge &amp; Research</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">OPEN</span>
+            </a>
+            <a href="../memory-preferences/MemoryPreferences.html" data-search="memory &amp; preferences" class="os-cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary">psychology</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Memory &amp; Preferences</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">OPEN</span>
+            </a>
+            <a href="../settings-privacy/SettingsPrivacy.html" data-search="settings &amp; privacy" class="os-cmd-item flex items-center justify-between px-3 py-2 rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface">
+              <span class="flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-[18px] text-light-primary dark:text-dark-primary">settings</span>
+                <span class="font-label text-label-md" data-design-text-token="label-md">Settings &amp; Privacy</span>
+              </span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">OPEN</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="pt-2 border-t border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">
+          <span data-design-text-token="mono-sm">Recent: Q4_Sales.xlsx · YT #YT-842</span>
+          <span data-design-text-token="mono-sm">⌘K · ⌘M · ESC</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="os-notifications-modal" hidden class="fixed inset-0 z-50 flex items-start justify-center p-gutter-md pt-16">
+      <div onclick="closeNotifications()" class="fixed inset-0 bg-light-inverse-surface/50 dark:bg-dark-surface-container-lowest/75"></div>
+      <div class="relative z-10 w-full max-w-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-3">
+        <div class="flex items-center justify-between pb-2 border-b border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Notifications Center</span>
+          <button type="button" onclick="markAllNotifsRead()" class="font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline" data-design-text-token="label-sm">Mark all read</button>
+        </div>
+        <div class="flex flex-col divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+          <a href="../mission-control/MissionControl.html" class="py-2 flex items-start justify-between gap-2">
+            <div class="flex flex-col">
+              <span class="font-label text-label-md text-light-warning dark:text-dark-warning" data-design-text-token="label-md">Approval Needed · YouTube &amp; CRM</span>
+              <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Save unpublished draft + sync 18 leads</span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">NOW</span>
+          </a>
+          <a href="../automation-center/AutomationCenter.html" class="py-2 flex items-start justify-between gap-2">
+            <div class="flex flex-col">
+              <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Morning Briefing Running</span>
+              <span class="text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Step 2/4 · Scanning 14 priority emails</span>
+            </div>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">5m</span>
+          </a>
+        </div>
+        <button type="button" onclick="closeNotifications()" class="w-full py-2 rounded bg-light-surface-container dark:bg-dark-surface-container font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Close</button>
+      </div>
+    </div>
+
+    <script>
+      function openCommandBar() {
+        document.getElementById('os-command-modal').hidden = false;
+        const inp = document.getElementById('os-cmd-input');
+        if (inp) { inp.value = ''; filterCommandItems(''); inp.focus(); }
+      }
+      function closeCommandBar() { document.getElementById('os-command-modal').hidden = true; }
+      function openNotifications() { document.getElementById('os-notifications-modal').hidden = false; }
+      function closeNotifications() { document.getElementById('os-notifications-modal').hidden = true; }
+      function markAllNotifsRead() {
+        const dot = document.getElementById('os-notif-dot');
+        if (dot) dot.hidden = true;
+        closeNotifications();
+      }
+      function filterCommandItems(q) {
+        const term = (q || '').trim().toLowerCase();
+        document.querySelectorAll('.os-cmd-item').forEach((el) => {
+          el.hidden = term && !el.dataset.search.includes(term);
+        });
+      }
+      document.addEventListener('keydown', (e) => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          openCommandBar();
+        } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'm') {
+          e.preventDefault();
+          window.location.href = '../mission-control/MissionControl.html';
+        } else if (e.key === 'Escape') {
+          closeCommandBar();
+          closeNotifications();
+          if (typeof closeDrawer === 'function') closeDrawer();
+        }
+      });
+    </script>
+  </div>
+
+
+</body></html>
